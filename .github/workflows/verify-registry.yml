@@ -1,0 +1,17 @@
+name: Weekly Registry Audit
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run live RIR registry audit
+        run: python3 scripts/verify_registry.py
