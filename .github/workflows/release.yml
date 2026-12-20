@@ -1,0 +1,68 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "CHANGELOG.md"
+      - "dist/**"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify dist sync and run tests
+        run: |
+          python3 scripts/build_dist.py --check
+          python3 tests/test_all.py
+      - name: Publish GitHub Release for latest CHANGELOG version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, subprocess, sys
+
+          changelog = pathlib.Path("CHANGELOG.md").read_text(encoding="utf-8")
+          m = re.search(
+              r"^##\s+(\d+\.\d+\.\d+)\s+\(([^)]+)\)\s*\n(.*?)(?=\n^##\s+|\Z)",
+              changelog,
+              re.M | re.S,
+          )
+          if not m:
+              print("No SemVer release section found in CHANGELOG.md", file=sys.stderr)
+              sys.exit(1)
+
+          version, date_str, body = m.group(1), m.group(2), m.group(3).strip()
+          tag = f"v{version}"
+
+          exists = subprocess.run(["gh", "release", "view", tag], capture_output=True)
+          if exists.returncode == 0:
+              print(f"Release {tag} already exists; skipping.")
+              sys.exit(0)
+
+          notes = (
+              f"## {tag} ({date_str})\n\n"
+              f"{body}\n\n"
+              "---\n\n"
+              "`MITNC-1.0` is the license. `451-anthropic` is the firewall.\n"
+          )
+          notes_file = pathlib.Path("/tmp/release-notes.md")
+          notes_file.write_text(notes, encoding="utf-8")
+
+          assets = sorted(str(p) for p in pathlib.Path("dist").iterdir() if p.is_file())
+          cmd = [
+              "gh", "release", "create", tag,
+              "--title", f"451-anthropic {tag}",
+              "--notes-file", str(notes_file),
+              "--target", "main",
+              *assets,
+          ]
+          subprocess.run(cmd, check=True)
+          print(f"Published GitHub Release {tag} with {len(assets)} dist assets.")
+          PY
