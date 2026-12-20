@@ -1,0 +1,342 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-20",
+  "policy": {
+    "http_status": 451,
+    "license_name": "MITNC-1.0",
+    "license_url": "https://github.com/the-shop/mitnc"
+  },
+  "asns": [
+    {
+      "asn": 399358,
+      "name": "ANTHROPIC",
+      "registry": "ARIN",
+      "handle": "AS399358",
+      "org": "AP-2440",
+      "status": "active",
+      "verified_at": "2026-12-20"
+    },
+    {
+      "asn": 400243,
+      "name": "ANTHROPIC-2",
+      "registry": "ARIN",
+      "handle": "AS400243",
+      "org": "AP-2440",
+      "status": "reserved",
+      "verified_at": "2026-12-20"
+    },
+    {
+      "asn": 401551,
+      "name": "ANTHROPIC-3",
+      "registry": "ARIN",
+      "handle": "AS401551",
+      "org": "AP-2440",
+      "status": "reserved",
+      "verified_at": "2026-12-20"
+    },
+    {
+      "asn": 4167,
+      "name": "AP-2440-4167",
+      "registry": "ARIN",
+      "handle": "AS4167",
+      "org": "AP-2440",
+      "status": "reserved",
+      "verified_at": "2026-12-20"
+    }
+  ],
+  "excluded_asns": [
+    {
+      "asn": 60808,
+      "name": "AP-2440-60808",
+      "registry": "ARIN",
+      "org": "AP-2440",
+      "watch_prefix": "209.249.57.0/24",
+      "reason": "Registered to Anthropic (AP-2440) on 2026-04-08, but BGP tables still announce legacy Mitel Networks prefix 209.249.57.0/24 under AS60808. Excluded to avoid collateral blocking.",
+      "verified_at": "2026-12-20"
+    }
+  ],
+  "ipv4": [
+    {
+      "cidr": "160.79.104.0/21",
+      "category": "infra",
+      "label": "infra:arin-ap2440-outbound",
+      "registry": "ARIN",
+      "handle": "NET-160-79-104-0-1",
+      "entity": "AP-2440",
+      "location": "San Francisco, CA, US",
+      "provider": "Anthropic direct (outbound, MCP, webhooks)",
+      "verified_at": "2026-12-20"
+    },
+    {
+      "cidr": "153.61.0.0/16",
+      "category": "infra",
+      "label": "infra:arin-ap2440-core",
+      "registry": "ARIN",
+      "handle": "NET-153-61-0-0-1",
+      "entity": "AP-2440",
+      "location": "San Francisco, CA, US",
+      "provider": "Anthropic direct (includes 153.61.208.0/20 outbound)",
+      "verified_at": "2026-12-20"
+    },
+    {
+      "cidr": "216.73.216.0/22",
+      "category": "infra",
+      "label": "infra:aws-anthropic",
+      "registry": "ARIN",
+      "handle": "NET-216-73-216-0-1",
+      "entity": "AP-2440",
+      "location": "Columbus, OH, US",
+      "provider": "AWS dedicated (routed via AS16509)",
+      "verified_at": "2026-12-20"
+    },
+    {
+      "cidr": "209.133.123.228/31",
+      "category": "colo",
+      "label": "colo:sf-365-main",
+      "registry": "ARIN",
+      "handle": "NET-209-133-123-228-1",
+      "entity": "C11406336",
+      "location": "365 Main St, San Francisco, CA, US",
+      "provider": "Zayo",
+      "verified_at": "2026-12-20"
+    },
+    {
+      "cidr": "208.185.220.64/31",
+      "category": "colo",
+      "label": "colo:sj-equinix-sv5-a",
+      "registry": "ARIN",
+      "handle": "NET-208-185-220-64-1",
+      "entity": "C11394780",
+      "location": "11 Great Oaks Blvd, San Jose, CA, US",
+      "provider": "Zayo",
+      "verified_at": "2026-12-20"
+    },
+    {
+      "cidr": "64.125.43.20/31",
+      "category": "colo",
+      "label": "colo:sj-equinix-sv5-b",
+      "registry": "ARIN",
+      "handle": "NET-64-125-43-20-1",
+      "entity": "C11402616",
+      "location": "11 Great Oaks Blvd, San Jose, CA, US",
+      "provider": "Zayo",
+      "verified_at": "2026-12-20"
+    },
+    {
+      "cidr": "208.185.42.184/29",
+      "category": "office",
+      "label": "office:sf-500-howard",
+      "registry": "ARIN",
+      "handle": "NET-208-185-42-184-1",
+      "entity": "C10822480",
+      "location": "500 Howard St, San Francisco, CA, US",
+      "provider": "Zayo DIA",
+      "verified_at": "2026-12-20"
+    },
+    {
+      "cidr": "12.154.9.0/29",
+      "category": "office",
+      "label": "office:sf-543-howard-att",
+      "registry": "ARIN",
+      "handle": "NET-12-154-9-0-1",
+      "entity": "C11559579",
+      "location": "543 Howard St, San Francisco, CA, US",
+      "provider": "AT&T",
+      "verified_at": "2026-12-20"
+    },
+    {
+      "cidr": "209.133.75.48/29",
+      "category": "office",
+      "label": "office:sf-543-howard-zayo",
+      "registry": "ARIN",
+      "handle": "NET-209-133-75-48-1",
+      "entity": "C11589759",
+      "location": "543 Howard St, San Francisco, CA, US",
+      "provider": "Zayo",
+      "verified_at": "2026-12-20"
+    },
+    {
+      "cidr": "12.12.57.152/29",
+      "category": "office",
+      "label": "office:sf-howard-att",
+      "registry": "ARIN",
+      "handle": "NET-12-12-57-152-1",
+      "entity": "C11649951",
+      "location": "Howard St, San Francisco, CA, US",
+      "provider": "AT&T",
+      "verified_at": "2026-12-20"
+    },
+    {
+      "cidr": "72.10.64.120/29",
+      "category": "office",
+      "label": "office:sf-405-howard",
+      "registry": "ARIN",
+      "handle": "NET-72-10-64-120-1",
+      "entity": "C11680190",
+      "location": "405 Howard St, San Francisco, CA, US",
+      "provider": "Zayo",
+      "verified_at": "2026-12-20"
+    },
+    {
+      "cidr": "72.10.64.136/29",
+      "category": "office",
+      "label": "office:sf-181-fremont",
+      "registry": "ARIN",
+      "handle": "NET-72-10-64-136-1",
+      "entity": "C11680407",
+      "location": "181 Fremont St, San Francisco, CA, US",
+      "provider": "Zayo",
+      "verified_at": "2026-12-20"
+    },
+    {
+      "cidr": "209.133.46.176/29",
+      "category": "office",
+      "label": "office:sf-199-fremont",
+      "registry": "ARIN",
+      "handle": "NET-209-133-46-176-1",
+      "entity": "C11787034",
+      "location": "199 Fremont St, San Francisco, CA, US",
+      "provider": "Zayo",
+      "verified_at": "2026-12-20"
+    },
+    {
+      "cidr": "69.64.194.112/29",
+      "category": "office",
+      "label": "office:nyc-155-aoa",
+      "registry": "ARIN",
+      "handle": "NET-69-64-194-112-1",
+      "entity": "C10937557",
+      "location": "155 Ave of the Americas, New York, NY, US",
+      "provider": "Crown Castle Fiber",
+      "verified_at": "2026-12-20"
+    },
+    {
+      "cidr": "208.185.3.128/29",
+      "category": "office",
+      "label": "office:sea-400-fairview",
+      "registry": "ARIN",
+      "handle": "NET-208-185-3-128-1",
+      "entity": "C10878532",
+      "location": "400 Fairview Ave N, Seattle, WA, US",
+      "provider": "Zayo DIA",
+      "verified_at": "2026-12-20"
+    },
+    {
+      "cidr": "208.184.142.136/29",
+      "category": "office",
+      "label": "office:sea-700-dexter",
+      "registry": "ARIN",
+      "handle": "NET-208-184-142-136-1",
+      "entity": "C11500339",
+      "location": "700 Dexter Ave N, Seattle, WA, US",
+      "provider": "Zayo DIA",
+      "verified_at": "2026-12-20"
+    },
+    {
+      "cidr": "47.19.58.192/28",
+      "category": "office",
+      "label": "office:cambridge-1-kendall",
+      "registry": "ARIN",
+      "handle": "NET-47-19-58-192-1",
+      "entity": "C11835711",
+      "location": "1 Kendall Sq, Cambridge, MA, US",
+      "provider": "Frontier/CVNT",
+      "verified_at": "2026-12-20"
+    },
+    {
+      "cidr": "80.169.116.240/29",
+      "category": "office",
+      "label": "office:london-gb",
+      "registry": "RIPE",
+      "handle": "NET-GB-Anthropic",
+      "entity": "NET-GB-Anthropic",
+      "location": "London, GB",
+      "provider": "RIPE inetnum",
+      "verified_at": "2026-12-20"
+    },
+    {
+      "cidr": "62.23.128.64/29",
+      "category": "office",
+      "label": "office:dublin-ie",
+      "registry": "RIPE",
+      "handle": "NET-IE-Anthropic",
+      "entity": "NET-IE-Anthropic",
+      "location": "Dublin, IE",
+      "provider": "RIPE inetnum",
+      "verified_at": "2026-12-20"
+    },
+    {
+      "cidr": "203.80.233.56/30",
+      "category": "office",
+      "label": "office:hongkong-hkbn",
+      "registry": "APNIC",
+      "handle": "ANTHROPIC",
+      "entity": "ANTHROPIC",
+      "location": "Hong Kong, HK",
+      "provider": "HKBN Corporate",
+      "verified_at": "2026-12-20"
+    }
+  ],
+  "ipv6": [
+    {
+      "cidr": "2607:6bc0::/32",
+      "category": "infra",
+      "label": "infra:arin-ap2440-v6",
+      "registry": "ARIN",
+      "handle": "NET6-2607-6BC0-1",
+      "entity": "AP-2440",
+      "location": "San Francisco, CA, US",
+      "provider": "Anthropic direct",
+      "verified_at": "2026-12-20"
+    },
+    {
+      "cidr": "2001:1890:1e22:9b00::/56",
+      "category": "office",
+      "label": "office:sf-howard-att-v6-a",
+      "registry": "ARIN",
+      "handle": "NET6-2001-1890-1E22-9B00-1",
+      "entity": "C11559248",
+      "location": "Howard St, San Francisco, CA, US",
+      "provider": "AT&T",
+      "verified_at": "2026-12-20"
+    },
+    {
+      "cidr": "2001:1890:1d0f:5600::/56",
+      "category": "office",
+      "label": "office:sf-howard-att-v6-b",
+      "registry": "ARIN",
+      "handle": "NET6-2001-1890-1D0F-5600-1",
+      "entity": "C11649952",
+      "location": "Howard St, San Francisco, CA, US",
+      "provider": "AT&T",
+      "verified_at": "2026-12-20"
+    }
+  ],
+  "user_agents": [
+    {
+      "token": "ClaudeBot",
+      "role": "training",
+      "status": "active"
+    },
+    {
+      "token": "Claude-SearchBot",
+      "role": "search",
+      "status": "active"
+    },
+    {
+      "token": "Claude-User",
+      "role": "user_fetch",
+      "status": "active"
+    },
+    {
+      "token": "Claude-Web",
+      "role": "legacy",
+      "status": "deprecated"
+    },
+    {
+      "token": "anthropic-ai",
+      "role": "legacy",
+      "status": "deprecated"
+    }
+  ]
+}

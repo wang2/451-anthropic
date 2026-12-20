@@ -1,0 +1,17 @@
+NOTICE
+
+451-anthropic
+Copyright (c) 2026 Shuoh Wang
+
+1. License Attribution
+This repository is licensed under the MIT + NO CLAUDE License (MITNC-1.0),
+authored by The Shop (https://github.com/the-shop/mitnc).
+
+2. Public Registry Data Sources
+Network allocations, ASNs, and SWIP reassignment records referenced in
+data/anthropic-networks.json are independently verifiable against public
+Regional Internet Registry (RIR) and routing databases:
+- ARIN RDAP (https://rdap.arin.net/)
+- RIPE NCC Database (https://rest.db.ripe.net/)
+- APNIC WHOIS (whois.apnic.net)
+- RIPEstat BGP Routing Data (https://stat.ripe.net/)
